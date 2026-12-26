@@ -233,7 +233,16 @@ void chan_update_CAM(mumu_chan_p_t *chan_p, auto_p_t *auto_p,  void *scam_vars_v
 
 
 #ifdef ENABLE_SCAM_SUPPORT
-		if (chan_p->channels[ichan].free_ca_mode && scam_vars->scam_support) {
+		int has_static_key = 0;
+
+		for (int k = 0; k < scam_vars->const_key_count; k++) {
+			if (chan_p->channels[ichan].service_id == scam_vars->const_sid[k]) {
+				has_static_key = 1;
+				break;
+			}
+		}
+
+		if ((chan_p->channels[ichan].free_ca_mode || has_static_key) && scam_vars->scam_support) {
 			if (chan_p->channels[ichan].scam_support == 0) {
 				auto_p->need_filter_chan_update = 1;
 				chan_p->channels[ichan].scam_support=1;
