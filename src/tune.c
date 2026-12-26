@@ -958,7 +958,8 @@ static int do_diseqc(int fd, unsigned char sat_no,  int switch_no,  char switch_
 		return -1;
 	}
 	// if it is a diseqc switch to be controlled
-	if ((switch_type=='B') || (switch_type=='U') || (switch_type=='C'))
+	if (((switch_type=='B') || (switch_type=='U') || (switch_type=='C')) &&
+		((sat_no != 0) || (switch_no != -1)))
 	{
 
 		cmd[0]=malloc(sizeof(struct diseqc_cmd));
