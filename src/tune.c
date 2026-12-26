@@ -1768,7 +1768,7 @@ default:
 				cmdseq->props[commandnum++].u.data = PILOT_AUTO;
 
 #ifdef STREAM_ID
-				if(tuneparams->stream_id)
+                               if(tune_stream_id)
 				{
 					cmdseq->props[commandnum].cmd      = DTV_STREAM_ID;
 					cmdseq->props[commandnum++].u.data = tune_stream_id;
@@ -1802,7 +1802,7 @@ default:
 			cmdseq->props[commandnum].cmd      = DTV_HIERARCHY;
 			cmdseq->props[commandnum++].u.data = tuneparams->hier;
 #ifdef STREAM_ID
-			if(tuneparams->stream_id)
+                       if(tune_stream_id)
 			{
 				cmdseq->props[commandnum].cmd      = DTV_STREAM_ID;
 				cmdseq->props[commandnum++].u.data = tune_stream_id;
